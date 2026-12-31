@@ -1,5 +1,5 @@
 ---
-# Deploy Habla (Spanish practice app) to dona, with its DNS record and HTTPS address
+# Deploy Habla (Spanish practice app) to the docker-services VM on leo, with its DNS record and HTTPS address
 #
 # Prerequisites:
 #   1. Habla's source in a "habla" folder next to home-lab (or set habla_source_path)
@@ -8,8 +8,8 @@
 # Usage:
 #   ansible-playbook playbooks/deploy-habla.yml
 
-- name: Deploy Habla to dona
-  hosts: dona
+- name: Deploy Habla to docker-services
+  hosts: docker-services
   become: true
   gather_facts: true
 
@@ -20,7 +20,7 @@
 - import_playbook: deploy-caddy.yml
 
 - name: Show where Habla is
-  hosts: dona
+  hosts: docker-services
   gather_facts: false
 
   tasks:

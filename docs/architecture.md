@@ -20,8 +20,7 @@ Quick reference for what's running where.
 ├─────────────────────────────────────────────────────────────┤
 │  dona (Dell OptiPlex)                                       │
 │  └── Docker ──────────────── n8n, Uptime Kuma, Home         │
-│                              Assistant, Netdata, Homepage,  │
-│                              Habla                          │
+│                              Assistant, Netdata, Homepage   │
 ├─────────────────────────────────────────────────────────────┤
 │  pi (Raspberry Pi 3B)                                       │
 │  └── PiHole ──────────────── DNS + Ad Blocking              │
@@ -36,6 +35,7 @@ Quick reference for what's running where.
 |---------|---------|
 | Immich | Photo management |
 | ImmichFrame | Digital photo frame display |
+| Habla | Spanish practice |
 
 ---
 
@@ -62,7 +62,6 @@ Quick reference for what's running where.
 | Home Assistant | Home automation |
 | Netdata | System metrics |
 | Homepage | Dashboard |
-| Habla | Spanish practice |
 
 ---
 

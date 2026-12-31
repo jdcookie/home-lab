@@ -162,7 +162,7 @@
         icon: mdi-translate
         href: https://habla.lab.jdcookie.com
         description: Spanish practice
-        server: dona
+        server: leo
         container: habla
 
 - Automation:

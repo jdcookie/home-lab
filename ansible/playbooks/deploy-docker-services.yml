@@ -139,3 +139,16 @@
     - name: Netdata deployment information
       debug:
         msg: "Netdata deployed - Access at https://{{ netdata_url }}"
+
+- name: Deploy Habla
+  hosts: docker_hosts
+  become: true
+  gather_facts: true
+
+  roles:
+    - habla
+
+  tasks:
+    - name: Habla deployment information
+      debug:
+        msg: "Habla deployed - Access at https://{{ habla_url }}"

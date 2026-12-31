@@ -113,10 +113,10 @@
     }
 }
 
-# Habla Spanish Practice (dona)
+# Habla Spanish Practice
 {{ habla_url }} {
     import tls_dns
-    reverse_proxy {{ hostvars['dona']['ansible_host'] }}:8090 {
+    reverse_proxy {{ hostvars['docker-services']['ansible_host'] }}:8090 {
         header_up Host {upstream_hostport}
         header_up X-Real-IP {remote_host}
         header_up X-Forwarded-For {remote_host}

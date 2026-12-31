@@ -30,6 +30,7 @@ netdata_url: "netdata.{{ homelab_domain }}"
 truenas_url: "truenas.{{ homelab_domain }}"
 homepage_url: "home.{{ homelab_domain }}"
 hass_url: "hass.{{ homelab_domain }}"
+habla_url: "habla.{{ homelab_domain }}"
 
 # TrueNAS VM configuration
 truenas_api_key: "{{ lookup('pipe', 'grep ^TRUENAS_API_KEY= ../../.env | cut -d= -f2') | default('', true) }}"
@@ -90,6 +91,13 @@ immich_external_library: "/mnt/photos"
 
 # Immich database password (from .env)
 immich_db_password: "{{ lookup('pipe', 'grep ^IMMICH_DB_PASSWORD= ../../.env | cut -d= -f2-') | default('changeme', true) }}"
+
+# ===========================================
+# HABLA CONFIGURATION
+# ===========================================
+
+# Claude API key for conversations (from .env - NEVER commit the actual key)
+habla_anthropic_api_key: "{{ lookup('pipe', 'grep ^HABLA_ANTHROPIC_API_KEY= ../../.env | cut -d= -f2-') | default('', true) }}"
 
 # ===========================================
 # ARR STACK CONFIGURATION

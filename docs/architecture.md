@@ -35,6 +35,7 @@ Quick reference for what's running where.
 |---------|---------|
 | Immich | Photo management |
 | ImmichFrame | Digital photo frame display |
+| Habla | Spanish practice |
 
 ---
 

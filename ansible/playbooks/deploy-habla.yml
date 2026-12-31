@@ -1,0 +1,29 @@
+---
+# Deploy Habla (Spanish practice app) to the docker-services VM on leo, with its DNS record and HTTPS address
+#
+# Prerequisites:
+#   1. jdcookie/habla cloned next to home-lab (or set habla_source_path)
+#   2. HABLA_ANTHROPIC_API_KEY set in .env
+#
+# Usage:
+#   ansible-playbook playbooks/deploy-habla.yml
+
+- name: Deploy Habla to docker-services
+  hosts: docker-services
+  become: true
+  gather_facts: true
+
+  roles:
+    - habla
+
+- import_playbook: deploy-pihole.yml
+- import_playbook: deploy-caddy.yml
+
+- name: Show where Habla is
+  hosts: docker-services
+  gather_facts: false
+
+  tasks:
+    - name: Habla deployment information
+      debug:
+        msg: "Habla deployed - Access at https://{{ habla_url }}"

@@ -1,0 +1,24 @@
+---
+services:
+  habla:
+    # Built on the host from ./src, which the habla role copies there
+    build: ./src
+    container_name: habla
+    restart: unless-stopped
+    mem_limit: 2g
+    mem_reservation: 512m
+    ports:
+      - "8090:8080"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+      # Downloaded speech model. Kept outside compose/ so backup.sh doesn't archive it.
+      - /opt/homelab/cache/habla:/data/models
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true
+    name: homelab

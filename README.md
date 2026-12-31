@@ -63,6 +63,10 @@ ADMIN_EMAIL=admin@example.com
 # Deploy all services
 ansible-playbook playbooks/site.yml --ask-vault-pass
 
+# Deploy or update Habla, with its DNS record and HTTPS address
+# (needs jdcookie/habla cloned next to home-lab; git pull there first to update)
+ansible-playbook playbooks/deploy-habla.yml
+
 # Update services
 ssh root@<DOCKER_HOST_IP> /opt/homelab/scripts/update-services.sh
 

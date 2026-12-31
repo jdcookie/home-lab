@@ -2,7 +2,7 @@
 # Deploy Habla (Spanish practice app) to the docker-services VM on leo, with its DNS record and HTTPS address
 #
 # Prerequisites:
-#   1. Habla's source in a "habla" folder next to home-lab (or set habla_source_path)
+#   1. jdcookie/habla cloned next to home-lab (or set habla_source_path)
 #   2. HABLA_ANTHROPIC_API_KEY set in .env
 #
 # Usage:

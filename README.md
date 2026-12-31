@@ -64,7 +64,7 @@ ADMIN_EMAIL=admin@example.com
 ansible-playbook playbooks/site.yml --ask-vault-pass
 
 # Deploy or update Habla, with its DNS record and HTTPS address
-# (needs its source in a "habla" folder next to home-lab)
+# (needs jdcookie/habla cloned next to home-lab; git pull there first to update)
 ansible-playbook playbooks/deploy-habla.yml
 
 # Update services

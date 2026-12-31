@@ -1,6 +1,23 @@
 ---
 # Caddy role - install and configure Caddy reverse proxy
 
+# Caddy runs from the custom build in /usr/local/bin, so Caddy's own apt source isn't used.
+# If one is left over, its expired signing key makes every apt update fail.
+- name: Find leftover Caddy apt sources
+  find:
+    paths: /etc/apt/sources.list.d
+    patterns: '*.list,*.sources'
+    contains: '.*dl\.cloudsmith\.io/public/caddy/.*'
+  register: caddy_apt_sources
+
+- name: Remove leftover Caddy apt sources
+  file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ caddy_apt_sources.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+
 - name: Install dependencies
   apt:
     name:

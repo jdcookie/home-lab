@@ -1,0 +1,69 @@
+---
+# Habla Spanish practice app deployment
+
+- name: Look for the Habla source on the control machine
+  stat:
+    path: "{{ habla_source_path }}/Dockerfile"
+  delegate_to: localhost
+  become: false
+  register: habla_source
+
+- name: Verify the Habla source is there
+  assert:
+    that: habla_source.stat.exists
+    fail_msg: "Habla source not found at {{ habla_source_path }}. Put it there or set habla_source_path."
+
+- name: Warn if the Claude API key is missing
+  debug:
+    msg: "WARNING: HABLA_ANTHROPIC_API_KEY is not set in .env. Word cards will work, conversations won't."
+  when: habla_anthropic_api_key | length == 0
+
+- name: Create Habla directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ compose_base_path }}/habla"
+    - "{{ compose_base_path }}/habla/src"
+    - "{{ compose_base_path }}/habla/data"
+    - "{{ homelab_repo_path }}/cache/habla"
+
+- name: Copy Habla source
+  copy:
+    src: "{{ habla_source_path }}/{{ item }}"
+    dest: "{{ compose_base_path }}/habla/src/"
+    mode: '0644'
+    directory_mode: '0755'
+  loop:
+    - Dockerfile
+    - .dockerignore
+    - requirements.txt
+    - app
+
+- name: Copy Habla docker-compose file
+  copy:
+    src: "{{ playbook_dir }}/../../compose/habla/docker-compose.yml"
+    dest: "{{ compose_base_path }}/habla/docker-compose.yml"
+    mode: '0644'
+
+- name: Create Habla .env file
+  template:
+    src: habla.env.j2
+    dest: "{{ compose_base_path }}/habla/.env"
+    mode: '0600'
+
+- name: Build and start Habla
+  community.docker.docker_compose_v2:
+    project_src: "{{ compose_base_path }}/habla"
+    state: present
+    build: always
+
+- name: Wait for Habla to be ready
+  uri:
+    url: "http://localhost:8090/api/today"
+    status_code: 200
+  register: habla_health
+  until: habla_health.status == 200
+  retries: 12
+  delay: 5

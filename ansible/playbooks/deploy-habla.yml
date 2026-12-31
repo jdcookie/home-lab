@@ -1,0 +1,29 @@
+---
+# Deploy Habla (Spanish practice app) to dona, with its DNS record and HTTPS address
+#
+# Prerequisites:
+#   1. Habla's source in a "habla" folder next to home-lab (or set habla_source_path)
+#   2. HABLA_ANTHROPIC_API_KEY set in .env
+#
+# Usage:
+#   ansible-playbook playbooks/deploy-habla.yml
+
+- name: Deploy Habla to dona
+  hosts: dona
+  become: true
+  gather_facts: true
+
+  roles:
+    - habla
+
+- import_playbook: deploy-pihole.yml
+- import_playbook: deploy-caddy.yml
+
+- name: Show where Habla is
+  hosts: dona
+  gather_facts: false
+
+  tasks:
+    - name: Habla deployment information
+      debug:
+        msg: "Habla deployed - Access at https://{{ habla_url }}"

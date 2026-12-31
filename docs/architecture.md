@@ -20,7 +20,8 @@ Quick reference for what's running where.
 ├─────────────────────────────────────────────────────────────┤
 │  dona (Dell OptiPlex)                                       │
 │  └── Docker ──────────────── n8n, Uptime Kuma, Home         │
-│                              Assistant, Netdata, Homepage   │
+│                              Assistant, Netdata, Homepage,  │
+│                              Habla                          │
 ├─────────────────────────────────────────────────────────────┤
 │  pi (Raspberry Pi 3B)                                       │
 │  └── PiHole ──────────────── DNS + Ad Blocking              │
@@ -61,6 +62,7 @@ Quick reference for what's running where.
 | Home Assistant | Home automation |
 | Netdata | System metrics |
 | Homepage | Dashboard |
+| Habla | Spanish practice |
 
 ---
 

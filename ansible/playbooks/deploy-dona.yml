@@ -1,6 +1,6 @@
 ---
 # Deploy Automation & Monitoring Services to dona (Dell OptiPlex)
-# Services: Netdata (parent), Uptime Kuma, N8N, Home Assistant, Homepage
+# Services: Netdata (parent), Uptime Kuma, N8N, Home Assistant, Homepage, Habla
 
 - name: Deploy Automation Services to dona
   hosts: dona
@@ -17,7 +17,7 @@
       debug:
         msg: |
           Deploying to dona ({{ ansible_host }})
-          Services: Netdata, Uptime Kuma, N8N, Home Assistant, Homepage
+          Services: Netdata, Uptime Kuma, N8N, Home Assistant, Homepage, Habla
 
   roles:
     - common
@@ -27,6 +27,7 @@
     - n8n
     - homeassistant
     - homepage
+    - habla
 
   tasks:
     - name: Deployment complete
@@ -39,6 +40,7 @@
           N8N: http://{{ ansible_host }}:5678
           Home Assistant: http://{{ ansible_host }}:8123
           Homepage: http://{{ ansible_host }}:3000
+          Habla: http://{{ ansible_host }}:8090
 
           Next steps:
           1. Restore N8N data from backup (if migrating)

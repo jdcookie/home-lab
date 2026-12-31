@@ -157,6 +157,14 @@
         server: leo
         container: immich-frame
 
+- Learning:
+    - Habla:
+        icon: mdi-translate
+        href: https://habla.lab.jdcookie.com
+        description: Spanish practice
+        server: dona
+        container: habla
+
 - Automation:
     - N8N:
         icon: n8n.svg

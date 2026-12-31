@@ -159,6 +159,7 @@ check_service "http://${RAPH_IP}:7878" "Radarr"
 check_service "http://${DONA_IP}:3000" "Homepage"
 check_service "http://${DONA_IP}:8123" "Home Assistant"
 check_service "http://${DONA_IP}:3001" "Uptime Kuma"
+check_service "http://${DONA_IP}:8090" "Habla"
 check_service "http://${DOCKER_SERVICES_IP}:2283" "Immich"
 
 echo ""

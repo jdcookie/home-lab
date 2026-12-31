@@ -23,4 +23,5 @@
           - "Uptime Kuma: https://{{ uptime_url }}"
           - "PiHole: https://{{ pihole_url }}"
           - "Netdata: https://{{ netdata_url }}"
+          - "Habla: https://{{ habla_url }}"
           - "TrueNAS: https://{{ truenas_url }}"

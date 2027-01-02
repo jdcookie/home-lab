@@ -13,6 +13,17 @@
     that: habla_source.stat.exists
     fail_msg: "Habla source not found at {{ habla_source_path }}. Put it there or set habla_source_path."
 
+- name: Read which commit is being deployed
+  # Habla shows this in its settings. "-dirty" means the folder has changes that aren't committed.
+  command: git describe --always --dirty --abbrev=7 --exclude=*
+  args:
+    chdir: "{{ habla_source_path }}"
+  delegate_to: localhost
+  become: false
+  register: habla_commit
+  changed_when: false
+  failed_when: false
+
 - name: Warn if the Claude API key is missing
   debug:
     msg: "WARNING: HABLA_ANTHROPIC_API_KEY is not set in .env. Word cards will work, conversations won't."
